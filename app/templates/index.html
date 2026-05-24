@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreamer World Family</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111a33;
+      --panel-2: #162244;
+      --text: #eef2ff;
+      --muted: #aab3d4;
+      --accent: #5dd6c0;
+      --accent-2: #7aa7ff;
+      --border: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #162244 0, #0b1020 40%, #070b15 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      display: grid;
+      gap: 16px;
+      padding: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); }
+    p { color: var(--muted); line-height: 1.6; margin: 0; }
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-top: 24px;
+    }
+    .card {
+      background: rgba(17,26,51,.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card h2 { margin-top: 0; font-size: 1.1rem; }
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #04111b;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    button:hover { filter: brightness(1.05); }
+    .secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(93,214,192,.12);
+      color: var(--accent);
+      font-size: .85rem;
+      width: fit-content;
+    }
+    ul { margin: 12px 0 0; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    .footer { margin-top: 24px; color: var(--muted); font-size: .95rem; }
+    form { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="pill">Dreamer-style RL demo</span>
+      <h1>Dreamer World Family</h1>
+      <p>
+        Lance des tests rapides du world model, de l'imagination latent et du système multi-agent
+        directement depuis un navigateur. Cette page est pensée pour une plateforme de déploiement
+        simple, sans dépendre d'une API séparée.
+      </p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>World Model</h2>
+        <p>Vérifie l'encodeur, le RSSM, le décodeur et les têtes de récompense/continuité.</p>
+        <form action="/run" method="post" class="actions">
+          <input type="hidden" name="mode" value="world">
+          <button type="submit">Lancer le test world model</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Imagination Actor-Critic</h2>
+        <p>Entraîne rapidement l'acteur et le critique dans l'espace latent imaginé.</p>
+        <form action="/run" method="post" class="actions">
+          <input type="hidden" name="mode" value="imagination">
+          <button type="submit">Lancer le test imagination</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Family System</h2>
+        <p>Teste deux agents qui partagent le même world model mais optimisent des objectifs différents.</p>
+        <form action="/run" method="post" class="actions">
+          <input type="hidden" name="mode" value="family">
+          <button type="submit">Lancer le test family</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>API rapide</h2>
+        <p>Tu peux aussi déclencher les tests en JSON.</p>
+        <ul>
+          <li><code>/api/health</code></li>
+          <li><code>/api/run/world</code></li>
+          <li><code>/api/run/imagination</code></li>
+          <li><code>/api/run/family</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      Si tu veux, on peut ensuite brancher cette app sur une plateforme de déploiement comme Render, Railway ou Hugging Face Spaces.
+    </div>
+  </div>
+</body>
+</html>

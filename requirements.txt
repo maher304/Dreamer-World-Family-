@@ -1,0 +1,7 @@
+gymnasium[classic-control]
+matplotlib
+numpy
+torch
+pytest
+tensorboard
+Flask
